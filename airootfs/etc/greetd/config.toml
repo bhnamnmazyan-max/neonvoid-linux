@@ -1,0 +1,7 @@
+[terminal]
+vt = 1
+
+# Direct autologin into the COSMIC session on the live media.
+[default_session]
+command = "cosmic-session"
+user = "neonvoid"

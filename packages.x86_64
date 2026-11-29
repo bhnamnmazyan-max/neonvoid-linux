@@ -1,0 +1,78 @@
+# --- base system ---
+base
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+squashfs-tools
+libarchive
+pacman
+sudo
+nano
+vim
+git
+man-db
+less
+which
+openssl
+bash-completion
+
+# --- storage / fs tools (live + install) ---
+e2fsprogs
+dosfstools
+exfatprogs
+ntfs-3g
+parted
+gptfdisk
+archinstall
+
+# --- networking ---
+networkmanager
+iwd
+wpa_supplicant
+dhcpcd
+curl
+wget
+
+# --- audio ---
+pipewire
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+alsa-utils
+
+# --- COSMIC desktop (full group) ---
+cosmic
+xdg-desktop-portal-cosmic
+xdg-user-dirs
+polkit
+xorg-xwayland
+
+# --- login / session ---
+greetd
+cosmic-greeter
+
+# --- fonts ---
+noto-fonts
+noto-fonts-emoji
+ttf-fira-sans
+ttf-fira-mono
+ttf-jetbrains-mono
+
+# --- hacker toolkit / eye candy ---
+fastfetch
+btop
+htop
+ripgrep
+fd
+fzf
+zsh
+starship
+
+# --- boot / ISO ---
+syslinux
+efibootmgr
+reflector

@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Copies the NeonVoid branding (theme, wallpaper, shell config) into a system
+# installed to disk, e.g. after archinstall:
+#
+#   sudo neonvoid-post-install /mnt
+#
+# Run it from the live ISO so the installed system keeps the hacker theme.
+set -euo pipefail
+
+if [ "${1:-}" = "" ]; then
+  echo "usage: neonvoid-post-install /path/to/target-root   (e.g. /mnt)" >&2
+  exit 1
+fi
+
+target="${1%/}"
+if [ ! -d "$target/etc" ]; then
+  echo "error: $target/etc does not exist - is that the installed root?" >&2
+  exit 1
+fi
+
+echo "==> installing NeonVoid branding into $target"
+
+# Theme, wallpapers and helper scripts.
+install -d "$target/usr/share/neonvoid" "$target/usr/share/backgrounds/neonvoid"
+cp -a /usr/share/neonvoid/. "$target/usr/share/neonvoid/"
+cp -a /usr/share/backgrounds/neonvoid/. "$target/usr/share/backgrounds/neonvoid/"
+install -Dm755 /usr/local/bin/neonvoid-apply-theme \
+  "$target/usr/local/bin/neonvoid-apply-theme"
+install -Dm644 /etc/xdg/autostart/neonvoid-theme.desktop \
+  "$target/etc/xdg/autostart/neonvoid-theme.desktop"
+
+# Shell look and COSMIC defaults for new users.
+cp -a /etc/skel/.bashrc "$target/etc/skel/.bashrc"
+install -d "$target/etc/skel/.config"
+cp -a /etc/skel/.config/. "$target/etc/skel/.config/"
+
+# Apply the same look to every regular user that already exists.
+while IFS=: read -r name _ uid _ _ home shell; do
+  [ "${uid:-0}" -ge 1000 ] || continue
+  [ "$uid" -lt 60000 ] || continue
+  [ -d "$home" ] || continue
+  install -d -o "$uid" -g "$uid" "$home/.config"
+  cp -a /etc/skel/.config/. "$home/.config/" 2>/dev/null || true
+  install -o "$uid" -g "$uid" -d "$home/.local/state/neonvoid" || true
+  rm -f "$home/.local/state/neonvoid/theme-version"
+  echo "    themed user: $name ($home)"
+done < "$target/etc/passwd"
+
+echo "==> done. The theme is applied on the next COSMIC login."
+echo "    Manual: cosmic-settings appearance import /usr/share/neonvoid/theme/neonvoid-dark.ron"

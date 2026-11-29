@@ -1,0 +1,11 @@
+NAME="NeonVoid Linux"
+PRETTY_NAME="NeonVoid Linux (Arch + COSMIC)"
+ID=neonvoid
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="1;38;5;46"
+HOME_URL="https://neonvoid.local"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+SUPPORT_URL="https://github.com/pop-os/cosmic-epoch"
+BUG_REPORT_URL="https://github.com/pop-os/cosmic-epoch/issues"
+LOGO=archlinux-logo

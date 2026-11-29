@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NeonVoid Theme
+Comment=Apply the NeonVoid dark hacker theme on first login
+Exec=/usr/local/bin/neonvoid-apply-theme
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

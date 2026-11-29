@@ -1,0 +1,17 @@
+  \e[1;38;5;46m╔══════════════════════════════════════════════════════════╗
+  ║   N E O N V O I D   ·   L I N U X                        ║
+  ║   arch x86_64 · cosmic · autotiling · neon dark          ║
+  ╚══════════════════════════════════════════════════════════╝\e[0m
+
+  Live user : \e[38;5;51mneonvoid\e[0m   (password: \e[38;5;51mneonvoid\e[0m, sudo without password)
+  Desktop   : COSMIC on Wayland, auto-tiling enabled
+  Recipe    : fastfetch · btop · htop · rg · fd · fzf
+
+  \e[38;5;46mSuper + arrows\e[0m  focus a tiled window
+  \e[38;5;46mSuper + Shift + arrows\e[0m  move / swap a tiled window
+  \e[38;5;46mSuper + Y\e[0m  toggle auto-tiling      \e[38;5;46mSuper + Q\e[0m  close window
+  \e[38;5;46mSuper + T\e[0m  terminal                \e[38;5;46mSuper + Enter\e[0m  launcher
+
+  Install to disk: \e[38;5;46msudo archinstall\e[0m then
+                   \e[38;5;46msudo neonvoid-post-install /mnt\e[0m
+
